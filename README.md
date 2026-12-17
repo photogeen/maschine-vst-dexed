@@ -2,7 +2,7 @@
 
 A standalone Maschine+ port of [sd88me’s Dexed for MPC](https://github.com/sd88me/mpc-vst-dx7). Play six-operator FM with 32 algorithms and 16 voices. Browse all 33 included cartridges on the hardware and import your own DX7 SysEx banks. No firmware dump is required.
 
-[Download DEXED-0.1.0-MaschinePlus.zip](https://github.com/photogeen/maschine-vst-dexed/releases/download/v0.1.0/DEXED-0.1.0-MaschinePlus.zip) · [CreativeCave instruments](https://photogeen.github.io/creativecave-plugins/)
+[Download DEXED-0.1.1-MaschinePlus.zip](https://github.com/photogeen/maschine-vst-dexed/releases/download/v0.1.1/DEXED-0.1.1-MaschinePlus.zip) · [CreativeCave instruments](https://photogeen.github.io/creativecave-plugins/)
 
 ![PLAY controls and algorithm display](screens/preview-1.png)
 
@@ -41,7 +41,7 @@ PANEL reads a temporary local list of the VST’s actual bank and voice names. W
 
 Run `sh build.sh` with Python 3, Rust 1.100.1, the x86_64-unknown-linux-gnu target and Zig 0.14.1 on PATH. The vendored Rust crates support an offline build. The shipped .so targets Linux x86-64. The MSFA core runs at 44.1 kHz, with buffered linear conversion for 48, 88.2 and 96 kHz. The mono signal feeds both output channels.
 
-Run `sh test-mac.sh` on macOS with Clang and Rust to exercise the same processor through an offline VST3 host. The test visits all 1,056 programs at 48 kHz, checks state, master level and audio, and runs an additional program at each other rate. The Lua controls were tested by simulation. This is a preview release. Verify on your device before using it live.
+Run `sh test-mac.sh` on macOS with Clang and Rust to exercise the same processor through an offline VST3 host. The test visits all 1,056 programs at 48 kHz, checks state, master level and audio, and runs an additional program at each other rate. Version 0.1.1 fixes a crash when unloading the Linux plug-in after scanning. It passed three NI scans and the all-program offline audio test on Maschine+. The Lua controls were tested by simulation. This is a preview release. Verify on your device before using it live.
 
 ## Credits and licensing
 

@@ -126,3 +126,13 @@ void dx_render(Port*p,float*l,float*r,int n){
     }
 }
 }
+
+// Zig's glibc cross-link omits crtbeginS's .fini_array hook. Run only
+// this DSO's registered C++ destructors before dlclose unmaps their code.
+#if defined(__linux__) && defined(__GLIBC__)
+extern "C" void* __dso_handle;
+extern "C" void __cxa_finalize(void*);
+__attribute__((destructor)) static void finalize_dexed_module() {
+    __cxa_finalize(&__dso_handle);
+}
+#endif
